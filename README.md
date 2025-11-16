@@ -37,6 +37,7 @@
 - Home loads categories and products; category change resets page
 - Cart updates via reducers; count visible in navbar
 - Checkout route uses ProtectedRoute; place order clears cart and shows toast
+- Use username : darsh  and password:12345
 
 ## Git History
 - `feat: scaffold project`
