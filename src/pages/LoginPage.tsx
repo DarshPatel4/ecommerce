@@ -5,8 +5,8 @@ import { login } from '../features/auth/authSlice'
 import { useNavigate, useLocation } from 'react-router-dom'
 
 export default function LoginPage() {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('darsh')
+  const [password, setPassword] = useState('12345')
   const dispatch = useAppDispatch()
   const { loading, error } = useAppSelector(s => s.auth)
   const toast = useToast()

@@ -23,7 +23,9 @@ export default function HomePage() {
       <HStack justify="space-between" mb={4}>
         <Select value={selectedCategory} onChange={e => dispatch(setCategory(e.target.value))} maxW="250px">
           <option value="all">All</option>
-          {categories.map(c => <option key={c} value={c}>{c}</option>)}
+          {categories.map(c => (
+            <option key={c.slug} value={c.slug}>{c.name}</option>
+          ))}
         </Select>
         <HStack>
           <Button onClick={() => dispatch(setPage(Math.max(1, page - 1)))} isDisabled={page === 1}>Prev</Button>

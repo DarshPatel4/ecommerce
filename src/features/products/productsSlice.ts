@@ -1,11 +1,11 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import client from '../../api/client'
-import type { Product } from '../../types'
+import type { Product, CategoryOption } from '../../types'
 
 type ProductsState = {
   items: Product[]
   total: number
-  categories: string[]
+  categories: CategoryOption[]
   selectedCategory: string
   page: number
   limit: number
@@ -25,8 +25,15 @@ const initialState: ProductsState = {
 }
 
 export const fetchCategories = createAsyncThunk('products/fetchCategories', async () => {
-  const { data } = await client.get<string[]>('/products/categories')
-  return data
+  const { data } = await client.get('/products/categories')
+  const normalized: CategoryOption[] = Array.isArray(data)
+    ? data.map((c: any) =>
+        typeof c === 'string'
+          ? { slug: c, name: c }
+          : { slug: c.slug ?? String(c), name: c.name ?? c.slug ?? String(c) }
+      )
+    : []
+  return normalized
 })
 
 export const fetchProducts = createAsyncThunk(
